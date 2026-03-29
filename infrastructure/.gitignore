@@ -1,0 +1,40 @@
+# Terraform files to ignore
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+terraform.tfvars.backup
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+tmp/
+temp/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Output files
+outputs.json
+plan.out
+plan.out.json
+
+# Local configuration
+local/
+dev/

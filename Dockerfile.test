@@ -1,0 +1,36 @@
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first for better caching
+COPY requirements.txt requirements-dev.txt ./
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements-dev.txt
+
+# Copy application code
+COPY . .
+
+# Create logs directory
+RUN mkdir -p logs
+
+# Set environment variables for testing
+ENV PYTHONPATH=/app/src
+ENV PYTEST_CURRENT_TEST=1
+ENV PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+
+# Install pytest plugins
+RUN pip install pytest-xdist pytest-html pytest-json-report
+
+# Run tests
+CMD ["pytest", "--cov=src", "--cov-report=html", "--cov-report=term", "-v"]

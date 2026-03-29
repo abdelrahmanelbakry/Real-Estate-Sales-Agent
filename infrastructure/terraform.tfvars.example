@@ -1,0 +1,35 @@
+# Terraform variables example file
+# Copy this to terraform.tfvars and customize for your environment
+
+# Environment configuration
+environment = "dev"
+aws_region  = "us-east-1"
+
+# S3 bucket configuration
+bucket_name = "real-estate-data-bucket"
+
+# Lambda function configuration
+lambda_memory_size = 1024
+lambda_timeout     = 300
+
+# DynamoDB configuration
+enable_dynamodb_point_in_time_recovery = true
+
+# Logging configuration
+log_retention_days = 30
+
+# SQS configuration
+sqs_message_retention_period = 1209600
+
+# API Gateway configuration
+api_gateway_stage_name = "prod"
+enable_api_gateway_logging = true
+enable_xray_tracing      = true
+
+# Resource tags
+tags = {
+  Environment = "dev"
+  Project     = "RealEstatePipeline"
+  Owner       = "DevOps"
+  CostCenter  = "Engineering"
+}
